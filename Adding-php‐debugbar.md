@@ -22,11 +22,10 @@ if(APPLICATION_ENV != 'prod' && APPLICATION_ENV != 'production' && APPLICATION_E
     $debugbarRenderer = $debugbar->getJavascriptRenderer();
     try {
         $debugbar->addCollector(new DebugBar\DataCollector\ExceptionsCollector());
+        $debugbar->addCollector(new DebugBar\DataCollector\PDO\PDOCollector());
     } catch (Throwable $e) {
         // Do nothing
     }
-
-    //$debugbar->addCollector(new DebugBar\DataCollector\PDO\PDOCollector($pdo));
 
     // Register in the view
     $view = new Zend_View();
@@ -71,3 +70,6 @@ Inside public folder create a symlink
 cd public
 ln -s ../vendor vendor 
 ```
+
+You should see 
+![Screenshot](https://raw.github.com/php-debugbar/php-debugbar/master/docs/screenshot.png)
